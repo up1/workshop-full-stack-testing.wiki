@@ -49,6 +49,8 @@ npx playwright test --ui
 ```
 
 ### 5. Create new test case in folder `/tests/login.success.spec.js`
+
+Simple test case
 ```
 // @ts-check
 const { test, expect } = require("@playwright/test");
@@ -75,6 +77,12 @@ test("Make it work", async ({ page }) => {
   await expect(page.locator("ul > li:nth-child(3) > a")).toHaveText("Settings");
   await expect(page.locator("ul > li:nth-child(4) > a")).toHaveText("Mockuser");
 });
+```
+
+Improve test case with [test-step](https://playwright.dev/docs/api/class-test)
+```
+// @ts-check
+const { test, expect } = require("@playwright/test");
 
 test("Improve with test steps", async ({ page }) => {
   await page.goto("http://localhost:3000/");
