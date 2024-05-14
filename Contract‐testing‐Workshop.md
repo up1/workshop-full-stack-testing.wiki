@@ -87,3 +87,15 @@ npm run contract-test
 ```
 
 Generate contract file in folder `/pacts/`
+
+## 3. Publish contract file to Pact Broker
+* Install [Pact Broker CLI](https://github.com/pact-foundation/pact-ruby-standalone)
+
+```
+pact-broker publish ../../pacts --consumer-app-version 1.0 --broker-base-url http://188.166.221.225:9292 --broker-username pact_workshop --broker-password pact_workshop
+```
+
+## 4. Producer = Product service => Verify from contract file
+```
+pact-provider-verifier --provider-base-url https://localhost:7072 --pact-broker-base-url http://188.166.221.225:9292 --broker-username pact_workshop --broker-password pact_workshop --provider product-service --wait 10 --publish-verification-results true --provider-app-version 1.0.0 --wait 10 
+```
