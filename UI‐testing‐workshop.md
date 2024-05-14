@@ -241,5 +241,10 @@ Run with tag
 npx playwright test --grep @visual
 ```
 
+Updating screenshots
+```
+npx playwright test --update-snapshots
+```
+
 
 
