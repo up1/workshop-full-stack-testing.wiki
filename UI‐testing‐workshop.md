@@ -211,3 +211,35 @@ test("Working with mock network", async ({ page }) => {
 ```
 npx playwright codegen localhost:3000
 ```
+
+### 8. Visual testing or snapshot testing
+* [Visual comparisons](https://playwright.dev/docs/test-snapshots)
+* Run with [test tags](https://playwright.dev/docs/test-annotations#tag-tests)
+
+File `home.screen.spec.js`
+```
+import { test, expect } from "@playwright/test";
+
+test(
+  "Check Home Screen",
+  {
+    tag: ["@visual"],
+  },
+  async ({ page }) => {
+    await page.goto("http://localhost:3000/");
+    await expect(page).toHaveTitle("Home — Demo");
+
+    // Snapshot screen
+    await expect(page).toHaveScreenshot();
+  }
+);
+
+```
+
+Run with tag
+```
+npx playwright test --grep @visual
+```
+
+
+
