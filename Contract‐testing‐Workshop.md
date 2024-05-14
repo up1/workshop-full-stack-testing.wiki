@@ -9,6 +9,8 @@ npm i -D @pact-foundation/pact
 ```
 
 ## 2. Write tests in Auth-service
+* Unit test
+* Generate contract file from tests
 
 File `contract-tests/product.contract.spec.js`
 ```
