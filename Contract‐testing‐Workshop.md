@@ -92,7 +92,7 @@ Generate contract file in folder `/pacts/`
 * Install [Pact Broker CLI](https://github.com/pact-foundation/pact-ruby-standalone)
 
 ```
-pact-broker publish ../../pacts --consumer-app-version 1.0 --broker-base-url http://188.166.221.225:9292 --broker-username pact_workshop --broker-password pact_workshop
+pact-broker publish ./pacts --consumer-app-version 1.0 --broker-base-url http://188.166.221.225:9292 --broker-username pact_workshop --broker-password pact_workshop
 ```
 
 ## 4. Producer = Product service => Verify from contract file
