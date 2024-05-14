@@ -233,18 +233,49 @@ test(
     await expect(page).toHaveScreenshot();
   }
 );
-
 ```
 
-Run with tag
+Run with tags `visual`
 ```
 npx playwright test --grep @visual
 ```
 
 Updating screenshots
 ```
-npx playwright test --update-snapshots
+npx playwright test --grep @visual --update-snapshots
 ```
+
+### Step 9 :: Visual testing by locator/element
+Write test case
+```
+test(
+  "Check Popular Tags",
+  {
+    tag: ["@visual", "@popular-tags"],
+  },
+  async ({ page }) => {
+    await page.goto("http://localhost:3000/");
+    await expect(page).toHaveTitle("Home — Demo");
+    await expect(
+      page.getByTestId("popular-tags").locator("//div/p")
+    ).toHaveText("Popular Tags");
+
+    // Snapshot popular tags
+    await expect(page.getByTestId("popular-tags")).toHaveScreenshot();
+  }
+);
+```
+
+Run with tags `popular-tags`
+```
+npx playwright test --grep @popular-tags
+
+npx playwright test --grep @popular-tags --update-snapshots
+```
+
+
+
+
 
 
 
