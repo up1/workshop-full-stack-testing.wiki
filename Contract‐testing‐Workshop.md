@@ -155,6 +155,7 @@ Result = failure !!
 
 Start product service
 ```
+$cd product-service
 $node server.js
 
 Server is running on port 3002.
