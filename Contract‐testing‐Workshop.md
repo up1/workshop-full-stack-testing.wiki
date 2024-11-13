@@ -112,12 +112,34 @@ $docker compose -f docker-compose-pact.yml up pact_broker_publish --remove-orpha
 
 ## 4. Producer = Product service => Verify from contract file
 
-### 4.1 with Pact CLI
+## 4.1 with code in `product-service`
+
+Install dependencies
+```
+$cd product-service
+$npm i -D @pact-foundation/pact
+```
+
+Edit file `package.json`
+```
+"scripts": {
+    ...
+    "contract-test": "jest --testPathPattern=__tests__/contract-tests/"
+},
+```
+
+Run Pact verify
+```
+$export CONTRACT_TEST_AUTH_TOKEN=<access token>
+$npm run test:contract
+```
+
+### 4.2 with Pact CLI
 ```
 $pact-provider-verifier --provider-base-url http://localhost:3002 --pact-broker-base-url http://178.128.27.230:9292 --broker-username pact_workshop --broker-password pact_workshop --provider product-service --wait 10 --publish-verification-results true --provider-app-version 1.0.0 --wait 10 
 ```
 
-### 4.2 with Docker
+### 4.3 with Docker
 ```
 $docker compose -f docker-compose-pact.yml up pact_broker_verify --remove-orphans
 ```
