@@ -44,8 +44,17 @@ nodejs-db-1     postgres:13   "docker-entrypoint.s…"   db        21 seconds ag
 
 API testing with Postman again !!
 
+### Delete all containers
+```
+$docker compose -f docker-compose-pg.yml down
+$docker volume prune
+```
+
+
 ## Step 4 :: Component testing with Test container
 * [PostgreSQL](https://testcontainers.com/modules/postgresql/?language=nodejs)
+  * Create tables and data for test
+* [Test case](https://github.com/up1/workshop-full-stack-testing/tree/main/nodejs/auth-service-pg/__tests__/component-tests-container)
 
 ```
 $npm run component-test-container
