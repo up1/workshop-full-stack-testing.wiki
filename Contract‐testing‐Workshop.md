@@ -81,6 +81,16 @@ test("Success to get all products", async () => {
 });
 ```
 
+Edit file `package.json`
+```
+...
+"scripts": {
+    ...
+    "contract-test": "jest --testPathPattern=__tests__/contract-tests/"
+}
+...
+```
+
 Run test
 ```
 npm run contract-test
