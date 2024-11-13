@@ -1,4 +1,4 @@
-# Working with Docker
+# [Working with Docker](https://github.com/up1/workshop-full-stack-testing/tree/main/nodejs/auth-service-pg)
 * Auth service with PostgreSQL
 * Initial database and test data with Docker
 * TestContainer
