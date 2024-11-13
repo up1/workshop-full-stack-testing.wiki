@@ -26,3 +26,22 @@ Server is running on port 3001
 ```
 
 API testing with Postman !!
+
+## Step 3 :: Working with Docker
+* Create database server
+* Initial data for test
+* Start auth service
+
+```
+$docker compose -f docker-compose-pg.yml build
+$docker compose -f docker-compose-pg.yml up -d
+
+$docker compose -f docker-compose-pg.yml ps
+NAME            IMAGE         COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+nodejs-auth-1   nodejs-auth   "docker-entrypoint.s…"   auth      21 seconds ago   Up 10 seconds (healthy)   0.0.0.0:3001->3001/tcp
+nodejs-db-1     postgres:13   "docker-entrypoint.s…"   db        21 seconds ago   Up 21 seconds (healthy)   0.0.0.0:5432->5432/tcp
+```
+
+API testing with Postman again !!
+
+## Step 4 :: Component testing with Test container
