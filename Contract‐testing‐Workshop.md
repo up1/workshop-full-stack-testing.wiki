@@ -100,7 +100,7 @@ $pact-broker publish ./pacts --consumer-app-version 1.0 --broker-base-url http:/
 $docker compose -f docker-compose-pact.yml up pact_broker_publish --remove-orphans
 ```
 
-## 4. Producer = Product service => Verify from contract file
+## 4. Provider = Product service => Verify from contract file
 
 ### 4.1 with test in `product-service`
 
