@@ -46,18 +46,12 @@ test("Success to get all products", async () => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: {
-        blogCount: like(1),
-        body: eachLike({
-          id: like(1),
-          title: like("Mock Blog 1"),
-          description: like("Description of blog 1"),
-          tags: eachLike("tag 1"),
-          username: like("Somkiat Pui"),
-          createdDate: like("2024/05/02"),
-          favoritesCount: like(100),
-        }),
-      },
+      body: eachLike({
+        id: like(1),
+        name: like("product 1"),
+        description: like("product 1 description"),
+        price: like(100)
+      }),
     },
   });
 
@@ -66,16 +60,12 @@ test("Success to get all products", async () => {
       mockService.url,
       "mock token"
     );
-    expect(products.blogCount).toEqual(1);
     // Check json schema
-    expect(products.body[0]).toEqual({
+    expect(products[0]).toEqual({
       id: expect.any(Number),
-      title: expect.any(String),
+      name: expect.any(String),
       description: expect.any(String),
-      tags: expect.any(Array),
-      username: expect.any(String),
-      createdDate: expect.any(String),
-      favoritesCount: expect.any(Number),
+      price: expect.any(Number),
     });
   });
 });
@@ -131,7 +121,7 @@ Edit file `package.json`
 Run Pact verify
 ```
 $export CONTRACT_TEST_AUTH_TOKEN=<access token>
-$npm run test:contract
+$npm run contract-test
 ```
 
 ### 4.2 with Pact CLI
