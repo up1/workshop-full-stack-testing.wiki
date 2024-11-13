@@ -123,6 +123,17 @@ Run Pact verify
 $export CONTRACT_TEST_AUTH_TOKEN=<access token>
 $npm run contract-test
 ```
+Result = failure !!
+
+Start product service
+```
+$node server.js
+
+Server is running on port 3002.
+```
+
+Run test again ...
+
 
 ### 4.2 with Pact CLI
 ```
