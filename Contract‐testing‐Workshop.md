@@ -102,7 +102,7 @@ $docker compose -f docker-compose-pact.yml up pact_broker_publish --remove-orpha
 
 ## 4. Producer = Product service => Verify from contract file
 
-## 4.1 with code in `product-service`
+### 4.1 with test in `product-service`
 
 Install dependencies
 ```
