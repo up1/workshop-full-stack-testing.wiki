@@ -1,7 +1,7 @@
 # [Working with Docker](https://github.com/up1/workshop-full-stack-testing/tree/main/nodejs/auth-service-pg)
 * Auth service with PostgreSQL
 * Initial database and test data with Docker
-* TestContainer
+* [TestContainer with NodeJS](https://node.testcontainers.org/)
 
 ## Step 1 :: Initial Database with Docker
 * Create database server
