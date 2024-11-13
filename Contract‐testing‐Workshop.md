@@ -97,12 +97,12 @@ $npm run contract-test
 
 Generate contract file in folder `/pacts/`
 
-## 3. Publish contract file to Pact Broker
+## 3. Consumer = Auth service => Publish contract file to Pact Broker
 
 ### 3.1 with [Pact CLI](https://github.com/pact-foundation/pact-ruby-standalone)
 
 ```
-$pact-broker publish ./pacts --consumer-app-version 1.0 --broker-base-url http://188.166.221.225:9292 --broker-username pact_workshop --broker-password pact_workshop
+$pact-broker publish ./pacts --consumer-app-version 1.0 --broker-base-url http://178.128.27.230:9292 --broker-username pact_workshop --broker-password pact_workshop
 ```
 
 ### 3.2 with Docker
@@ -114,7 +114,7 @@ $docker compose -f docker-compose-pact.yml up pact_broker_publish --remove-orpha
 
 ### 4.1 with Pact CLI
 ```
-$pact-provider-verifier --provider-base-url http://localhost:3002 --pact-broker-base-url http://localhost:9292 --broker-username pact_workshop --broker-password pact_workshop --provider product-service --wait 10 --publish-verification-results true --provider-app-version 1.0.0 --wait 10 
+$pact-provider-verifier --provider-base-url http://localhost:3002 --pact-broker-base-url http://178.128.27.230:9292 --broker-username pact_workshop --broker-password pact_workshop --provider product-service --wait 10 --publish-verification-results true --provider-app-version 1.0.0 --wait 10 
 ```
 
 ### 4.2 with Docker
