@@ -125,7 +125,6 @@ $npm run contract-test
 ```
 
 ### 4.2 with Pact CLI
-* https://docs.pact.io/implementation_guides/cli
 ```
 $export CONTRACT_TEST_AUTH_TOKEN=<access token>
 $pact-provider-verifier --provider-base-url http://localhost:3002 --pact-broker-base-url http://178.128.27.230:9292 --broker-username pact_workshop --broker-password pact_workshop --provider product-service --wait 10 --publish-verification-results true --provider-app-version 1.0.0 --wait 10  --custom-provider-header="x-access-token: ${CONTRACT_TEST_AUTH_TOKEN}"
